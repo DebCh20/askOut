@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>wanna go to Prom together? 🌸</title>
+<style>
+  /* === Cute pastel kawaii theme (friend vibe, no romance) === */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'Comic Sans MS', 'Quicksand', 'Segoe UI', cursive, sans-serif;
+    background: linear-gradient(135deg, #ffe4f0 0%, #ffd6e8 25%, #e8d6ff 55%, #d6ecff 80%, #ffe4f0 100%);
+    background-size: 200% 200%;
+    animation: bgShift 18s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @keyframes bgShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* floating background sparkles */
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+    z-index: 1;
+    user-select: none;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
+    10%  { opacity: 0.85; }
+    90%  { opacity: 0.85; }
+    100% { transform: translateY(-15vh) rotate(360deg); opacity: 0; }
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.93);
+    backdrop-filter: blur(8px);
+    border-radius: 36px;
+    padding: 38px 36px 28px;
+    box-shadow:
+      0 18px 50px rgba(214, 51, 108, 0.22),
+      0 0 0 5px rgba(255, 255, 255, 0.9),
+      0 0 0 8px rgba(255, 182, 217, 0.55),
+      inset 0 0 30px rgba(255, 230, 240, 0.5);
+    text-align: center;
+    max-width: 460px;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+    border: 3px dashed #ff9ec7;
+  }
+
+  /* cute bow on top */
+  .bow {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 36px;
+    filter: drop-shadow(0 3px 5px rgba(214, 51, 108, 0.3));
+    z-index: 2;
+  }
+
+  .deco {
+    position: absolute;
+    font-size: 22px;
+    pointer-events: none;
+    animation: wiggle 3s ease-in-out infinite;
+    opacity: 0.9;
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-8deg) scale(1); }
+    50%      { transform: rotate(8deg)  scale(1.1); }
+  }
+
+  /* the emoji circle — "looking for answer" */
+  .emoji-circle {
+    width: 130px;
+    height: 130px;
+    margin: 6px auto 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff7d6, #ffd9b3 60%, #ffc285 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    box-shadow:
+      0 8px 22px rgba(255, 165, 100, 0.45),
+      inset 0 -8px 18px rgba(255, 180, 100, 0.3),
+      inset 0 6px 12px rgba(255, 255, 255, 0.6);
+    animation: gentleBob 2.4s ease-in-out infinite;
+    transition: font-size 0.2s ease;
+    position: relative;
+  }
+
+  @keyframes gentleBob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+
+  .emoji-circle.shaking {
+    animation: sadShake 0.32s ease-in-out infinite;
+  }
+
+  @keyframes sadShake {
+    0%, 100% { transform: translateX(0)   rotate(0deg); }
+    25%      { transform: translateX(-4px) rotate(-4deg); }
+    75%      { transform: translateX(4px)  rotate(4deg); }
+  }
+
+  .emoji-circle.joy {
+    animation: joyBurst 0.55s ease-out infinite;
+  }
+
+  @keyframes joyBurst {
+    0%, 100% { transform: scale(1)    rotate(0deg); }
+    25%      { transform: scale(1.18) rotate(-8deg); }
+    50%      { transform: scale(1.32) rotate(8deg); }
+    75%      { transform: scale(1.15) rotate(-4deg); }
+  }
+
+  h1 {
+    font-size: 26px;
+    color: #d6336c;
+    margin-bottom: 8px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-shadow: 1px 1px 0 rgba(255,255,255,0.8);
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: #7b5e9e;
+    margin-bottom: 26px;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 14px 26px;
+    border: none;
+    border-radius: 28px;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    user-select: none;
+    border-bottom: 5px solid rgba(0,0,0,0.18);
+  }
+
+  .btn:hover  { filter: brightness(1.06); }
+  .btn:active {
+    transform: translateY(3px);
+    border-bottom-width: 2px;
+  }
+
+  .btn-yes {
+    background: linear-gradient(135deg, #c8f7d1, #88d8a8);
+    color: #2a7a4c;
+    box-shadow: 0 4px 14px rgba(80, 200, 120, 0.4);
+  }
+  .btn-yes:hover { transform: scale(1.07) rotate(-2deg); }
+
+  .btn-no {
+    background: linear-gradient(135deg, #ffd1c1, #ff9b8a);
+    color: #c63d3d;
+    box-shadow: 0 4px 14px rgba(255, 130, 110, 0.4);
+    will-change: transform;
+  }
+
+  /* celebration message */
+  .celebration {
+    display: none;
+    margin-top: 22px;
+    font-size: 24px;
+    color: #d6336c;
+    font-weight: 800;
+    line-height: 1.3;
+    animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .celebration .sub {
+    display: block;
+    font-size: 16px;
+    color: #7b5e9e;
+    font-weight: 600;
+    margin-top: 8px;
+    font-style: italic;
+  }
+  @keyframes popIn {
+    0%   { transform: scale(0) rotate(-10deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg);   opacity: 1; }
+  }
+
+  /* confetti pieces */
+  .confetti {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1000;
+    animation: confettiFall linear forwards;
+    top: -30px;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(0) rotate(0deg);   opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  .footer-note {
+    margin-top: 18px;
+    font-size: 12px;
+    color: #b881c7;
+    opacity: 0.85;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 480px) {
+    .card        { padding: 30px 22px 22px; border-radius: 28px; }
+    .emoji-circle{ width: 110px; height: 110px; font-size: 60px; }
+    h1           { font-size: 22px; }
+    .subtitle    { font-size: 14px; }
+    .btn         { font-size: 18px; padding: 12px 20px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <div class="bow">🎀</div>
+    <div class="deco" style="top: 8px;    left: 14px;">🌸</div>
+    <div class="deco" style="top: 8px;    right: 14px; animation-delay: 0.8s;">✨</div>
+    <div class="deco" style="bottom: 8px; left: 14px;  animation-delay: 0.4s;">⭐</div>
+    <div class="deco" style="bottom: 8px; right: 14px; animation-delay: 1.2s;">💫</div>
+
+    <div class="emoji-circle" id="emoji">🤔</div>
+
+    <h1 id="heading">wanna go to Prom together? 🌸</h1>
+    <p class="subtitle">figured we'd have way more fun going together tbh 🌷</p>
+
+    <div class="buttons" id="buttons">
+      <button class="btn btn-yes" id="yesBtn">Yesssss !!!!!!</button>
+      <button class="btn btn-no"  id="noBtn">Nahh !!!</button>
+    </div>
+
+    <div class="celebration" id="celebration">
+      🎉 LET'S GOOO! Prom, here we come! 🎊
+      <span class="sub">fancy outfits, dumb photos, zero pressure — gonna be so fun 🫶</span>
+    </div>
+
+    <p class="footer-note">(just two friends + prom = guaranteed chaos 🌈)</p>
+  </div>
+
+<script>
+  /* ============================================================
+     CUSTOMIZE: add your friend's name between the quotes!
+     ============================================================ */
+  const FRIEND_NAME = "";   // e.g. "Sarah"
+  /* ============================================================ */
+
+  // emoji progression: index 0 = "looking for answer", higher = sadder
+  const SAD_EMOJIS = ['🤔', '🥺', '😟', '😢', '😭', '😫'];
+  const JOY_EMOJI  = '🥳';
+
+  const emoji       = document.getElementById('emoji');
+  const noBtn       = document.getElementById('noBtn');
+  const yesBtn      = document.getElementById('yesBtn');
+  const buttons     = document.getElementById('buttons');
+  const celebration = document.getElementById('celebration');
+  const heading     = document.getElementById('heading');
+
+  // personalize if a name was set
+  if (FRIEND_NAME && FRIEND_NAME.trim()) {
+    const name = FRIEND_NAME.trim();
+    heading.textContent = 'hey ' + name + ' — wanna go to Prom together? 🌸';
+    document.title      = name + ' — Prom? 🌸';
+  }
+
+  let currentSadness = -1;
+  let noTranslateX   = 0;
+  let noTranslateY   = 0;
+  let naturalRect    = null;
+  let escapeCount    = 0;
+  let yesClicked     = false;
+
+  // capture the Nahh button's natural (transform-less) position
+  function captureNatural() {
+    const oldT = noBtn.style.transform;
+    noBtn.style.transform = '';
+    naturalRect = noBtn.getBoundingClientRect();
+    noBtn.style.transform = oldT;
+  }
+  window.addEventListener('load',   captureNatural);
+  window.addEventListener('resize', () => {
+    noTranslateX = 0; noTranslateY = 0;
+    noBtn.style.transform = '';
+    captureNatural();
+  });
+
+  function setSadness(level) {
+    level = Math.max(0, Math.min(SAD_EMOJIS.length - 1, level));
+    if (level !== currentSadness) {
+      currentSadness = level;
+      emoji.textContent = SAD_EMOJIS[level];
+      if (level >= 3) emoji.classList.add('shaking');
+      else            emoji.classList.remove('shaking');
+    }
+  }
+
+  function updateSadnessFromDistance(distance) {
+    let level;
+    if      (distance < 30)  level = 5;   // 😫 right next to it
+    else if (distance < 55)  level = 4;   // 😭
+    else if (distance < 90)  level = 3;   // 😢
+    else if (distance < 130) level = 2;   // 😟
+    else if (distance < 180) level = 1;   // 🥺
+    else                     level = 0;   // 🤔 default
+    setSadness(level);
+  }
+
+  // Is the cursor currently over the Yes button?
+  function isOverYes(x, y) {
+    const r = yesBtn.getBoundingClientRect();
+    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  }
+
+  /* Move the Nahh button away from the cursor.
+     - Skips entirely while she's hovering on Yes (she's clearly saying yes!).
+     - Smoothing: pushes further the closer the cursor gets.
+     - Cornered? Teleports to a random safe spot for extra chaos. */
+  function dodge(cursorX, cursorY) {
+    if (yesClicked || !naturalRect) {
+      if (!naturalRect) captureNatural();
+      if (yesClicked)   return;
+    }
+
+    const w = naturalRect.width;
+    const h = naturalRect.height;
+    const currentLeft = naturalRect.left + noTranslateX;
+    const currentTop  = naturalRect.top  + noTranslateY;
+    const cx = currentLeft + w / 2;
+    const cy = currentTop  + h / 2;
+
+    const dx = cx - cursorX;
+    const dy = cy - cursorY;
+    // Treat "over Yes" as infinitely far so the button just relaxes home
+    // and the emoji stays neutral — no sad face when she's going for Yes.
+    const distance = isOverYes(cursorX, cursorY)
+      ? Infinity
+      : Math.sqrt(dx * dx + dy * dy);
+
+    const threshold = 180;
+
+    if (distance < threshold) {
+      // Super-close & cornered? Teleport to a random safe spot.
+      if (distance < 35) {
+        escapeCount++;
+        if (escapeCount % 2 === 0) {
+          const margin = 20;
+          const randX = Math.random() * (window.innerWidth  - w - margin * 2) + margin;
+          const randY = Math.random() * (window.innerHeight - h - margin * 2) + margin;
+          noTranslateX = randX - naturalRect.left;
+          noTranslateY = randY - naturalRect.top;
+          noBtn.style.transform = `translate(${noTranslateX}px, ${noTranslateY}px)`;
+          setSadness(5);
+          return;
+        }
+      }
+
+      // Push away from the cursor
+      if (distance > 0.1) {
+        const angle = Math.atan2(dy, dx);
+        const push  = (threshold - distance) * 0.45;
+        noTranslateX += Math.cos(angle) * push * 0.4;
+        noTranslateY += Math.sin(angle) * push * 0.4;
+      }
+
+      // Clamp the final screen position to the viewport
+      let newLeft = naturalRect.left + noTranslateX;
+      let newTop  = naturalRect.top  + noTranslateY;
+      const margin = 12;
+      const maxX = window.innerWidth  - w - margin;
+      const maxY = window.innerHeight - h - margin;
+      if (newLeft < margin) newLeft = margin;
+      if (newLeft > maxX)   newLeft = maxX;
+      if (newTop  < margin) newTop  = margin;
+      if (newTop  > maxY)   newTop  = maxY;
+
+      noTranslateX = newLeft - naturalRect.left;
+      noTranslateY = newTop  - naturalRect.top;
+
+      noBtn.style.transform = `translate(${noTranslateX}px, ${noTranslateY}px)`;
+      updateSadnessFromDistance(distance);
+    } else {
+      // Cursor far enough — gently drift back to home position
+      noTranslateX *= 0.82;
+      noTranslateY *= 0.82;
+      if (Math.abs(noTranslateX) < 0.5 && Math.abs(noTranslateY) < 0.5) {
+        noTranslateX = 0; noTranslateY = 0;
+        noBtn.style.transform = '';
+      } else {
+        noBtn.style.transform = `translate(${noTranslateX}px, ${noTranslateY}px)`;
+      }
+      setSadness(0);
+    }
+  }
+
+  document.addEventListener('mousemove', (e) => dodge(e.clientX, e.clientY));
+
+  // touch support for mobile
+  document.addEventListener('touchmove', (e) => {
+    if (e.touches.length > 0) {
+      const t = e.touches[0];
+      dodge(t.clientX, t.clientY);
+    }
+  }, { passive: true });
+
+  // Safety net: if she somehow clicks Nahh (e.g. quick tap on mobile),
+  // the button jumps to a random spot and the emoji gets super sad.
+  noBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (yesClicked || !naturalRect) return;
+    const margin = 20;
+    const w = naturalRect.width;
+    const h = naturalRect.height;
+    const randX = Math.random() * (window.innerWidth  - w - margin * 2) + margin;
+    const randY = Math.random() * (window.innerHeight - h - margin * 2) + margin;
+    noTranslateX = randX - naturalRect.left;
+    noTranslateY = randY - naturalRect.top;
+    noBtn.style.transform = `translate(${noTranslateX}px, ${noTranslateY}px)`;
+    setSadness(5);
+  });
+
+  /* === YES! → burst with joy === */
+  yesBtn.addEventListener('click', () => {
+    yesClicked = true;
+    buttons.style.display = 'none';
+
+    emoji.textContent = JOY_EMOJI;
+    emoji.classList.remove('shaking');
+    emoji.classList.add('joy');
+
+    burstConfetti();
+    celebration.style.display = 'block';
+
+    // keep the party going
+    let bursts = 0;
+    const interval = setInterval(() => {
+      burstConfetti();
+      bursts++;
+      if (bursts >= 4) clearInterval(interval);
+    }, 700);
+  });
+
+  function burstConfetti() {
+    const colors = ['#ff6b9d', '#ffd166', '#06d6a0', '#118ab2', '#c77dff', '#ff9b8a', '#b6f7c1', '#ffb6d9'];
+    const emojis = ['🎉', '✨', '🌟', '🎊', '💫', '🦋', '🌸', '⭐', '🌈'];
+
+    for (let i = 0; i < 70; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+
+      if (Math.random() < 0.3) {
+        c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        c.style.fontSize = (14 + Math.random() * 18) + 'px';
+      } else {
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        const w = 8 + Math.random() * 8;
+        c.style.width  = w + 'px';
+        c.style.height = (w * (0.4 + Math.random() * 0.8)) + 'px';
+        if (Math.random() < 0.5) c.style.borderRadius = '50%';
+      }
+
+      c.style.left              = Math.random() * 100 + 'vw';
+      c.style.animationDuration = (2.2 + Math.random() * 2.5) + 's';
+      c.style.animationDelay    = (Math.random() * 0.4) + 's';
+
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5500);
+    }
+  }
+
+  /* === floating background sparkles === */
+  const sparkleChars = ['✨', '🌟', '💫', '🌸', '🦋', '⭐', '🎀'];
+  function spawnSparkle() {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.textContent = sparkleChars[Math.floor(Math.random() * sparkleChars.length)];
+    s.style.left              = Math.random() * 100 + 'vw';
+    s.style.animationDuration = (7 + Math.random() * 7) + 's';
+    s.style.fontSize          = (14 + Math.random() * 18) + 'px';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 15000);
+  }
+  for (let i = 0; i < 10; i++) setTimeout(spawnSparkle, i * 600);
+  setInterval(spawnSparkle, 900);
+</script>
+</body>
+</html>
